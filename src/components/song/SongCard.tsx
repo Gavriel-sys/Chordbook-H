@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Trash2 } from "lucide-react";
+import { Eye, Pencil, Trash2 } from "lucide-react";
 import type { Song } from "@/types/song";
 import { formatDate } from "@/utils/date";
 import { Button } from "@/components/ui/Button";
@@ -18,9 +18,15 @@ export function SongCard({ song, onDelete }: { song: Song; onDelete: (id: string
           </div>
         </div>
       </Link>
-      <div className="mt-3 flex justify-end">
-        <Button variant="ghost" className="text-red-600" onClick={() => onDelete(song.id)} aria-label={`Hapus ${song.title}`}>
-          <Trash2 className="mr-2 inline size-4" /> Hapus
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        <Link href={`/songs/${song.id}/preview`} className="col-span-1">
+          <Button variant="primary" className="w-full"><Eye className="mr-1 inline size-4" />Preview</Button>
+        </Link>
+        <Link href={`/songs/${song.id}`} className="col-span-1">
+          <Button className="w-full"><Pencil className="mr-1 inline size-4" />Edit</Button>
+        </Link>
+        <Button variant="ghost" className="w-full text-red-600" onClick={() => onDelete(song.id)} aria-label={`Hapus ${song.title}`}>
+          <Trash2 className="mr-1 inline size-4" /> Hapus
         </Button>
       </div>
     </article>

@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useReducer, useRef, useState } from "react";
-import { Plus } from "lucide-react";
+import { Eye, ListMusic, Plus } from "lucide-react";
 import type { Song } from "@/types/song";
 import { editorReducer, initialEditorState } from "@/store/editor-reducer";
 import { Button } from "@/components/ui/Button";
@@ -41,6 +42,54 @@ export function ChordGridEditor({ song, onChange, defaultBeatsPerBar = 4 }: {
 
   return (
     <div className="space-y-4 pb-72">
+      <div className="sticky top-0 z-20 -mx-4 border-b border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 sm:mx-0 sm:rounded-b-3xl sm:border-x">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2">
+          <Link href="/songs" className="shrink-0">
+            <Button variant="secondary" className="whitespace-nowrap"><ListMusic className="mr-1 inline size-4" />Daftar Lagu</Button>
+          </Link>
+          <Link href={`/songs/${state.song.id}/preview`} className="shrink-0">
+            <Button variant="primary" className="whitespace-nowrap"><Eye className="mr-1 inline size-4" />Preview</Button>
+          </Link>
+          <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-slate-400">Tambah section:</span>
+          {defaultSections.map((name) => (
+            <Button key={name} onClick={() => addSection(name)} className="shrink-0 whitespace-nowrap px-3">
+              <Plus className="mr-1 inline size-4" />{name}
+            </Button>
+          ))}
+        </div>
+        <p className="text-center text-xs text-slate-500 dark:text-slate-400">Shortcut tetap muncul saat scroll: balik daftar, preview, dan tambah Intro/Verse/Chorus tanpa naik ke atas.</p>
+      </div>
+      <div className="rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <h2 className="text-lg font-bold">Info Lagu</h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <label className="block space-y-2 sm:col-span-2">
+            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">Judul</span>
+            <Input
+              value={state.song.title}
+              onChange={(event) => dispatch({ type: "setSongMeta", title: event.target.value, key: state.song.key, category: state.song.category ?? "" })}
+              aria-label="Judul lagu"
+            />
+          </label>
+          <label className="block space-y-2">
+            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">Key</span>
+            <Input
+              value={state.song.key}
+              onChange={(event) => dispatch({ type: "setSongMeta", title: state.song.title, key: event.target.value, category: state.song.category ?? "" })}
+              placeholder="E"
+              aria-label="Nada dasar"
+            />
+          </label>
+          <label className="block space-y-2 sm:col-span-3">
+            <span className="text-sm font-semibold text-slate-600 dark:text-slate-300">Kategori</span>
+            <Input
+              value={state.song.category ?? ""}
+              onChange={(event) => dispatch({ type: "setSongMeta", title: state.song.title, key: state.song.key, category: event.target.value })}
+              placeholder="Pelayanan, latihan, dll"
+              aria-label="Kategori lagu"
+            />
+          </label>
+        </div>
+      </div>
       <div className="rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
         <h2 className="text-lg font-bold">Catatan Manual</h2>
         <Textarea
